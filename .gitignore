@@ -1,0 +1,8 @@
+# Data pribadi: email tim, profil, riwayat render
+database.json
+*.backup.json
+*.tmp
+MEMORY.md
+memory/
+
+__pycache__/

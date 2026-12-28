@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Botrender</title><link rel="icon" href="data:,">
+<style>
+:root{--line:#ffffff1c;--panel:#ffffff0b;--text:#f3f5fb;--mute:#a0a7bb;--blue:#5b8cf5;--green:#4fd08a;--red:#ff7a7a;--amber:#f2bd5c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:32px;display:grid;place-items:center;color:var(--text);font:15px/1.45 Inter,"Segoe UI",system-ui,sans-serif;
+background:radial-gradient(700px 500px at 12% 8%,#17406e99,transparent),radial-gradient(700px 520px at 95% 4%,#4a2a6e88,transparent),radial-gradient(760px 460px at 88% 100%,#173a6b99,transparent),#070912}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.app{width:min(1240px,100%);min-height:min(720px,calc(100vh - 64px));display:grid;grid-template-columns:210px minmax(0,1fr);border:1px solid #ffffff38;border-radius:20px;background:#12151fd9;box-shadow:0 30px 90px #000a;overflow:hidden}
+aside{border-right:1px solid var(--line);padding:24px 14px;display:flex;flex-direction:column;gap:28px;min-width:0}
+.brand{display:flex;gap:10px;align-items:center;font-size:18px;font-weight:700;padding:0 10px}
+nav{display:grid;gap:6px}
+nav button{display:flex;gap:12px;align-items:center;padding:11px 12px;border:0;border-radius:10px;background:none;color:var(--mute);text-align:left}
+nav button:hover{color:var(--text)}
+nav [aria-current]{background:#ffffff17;color:var(--text)}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{display:flex;justify-content:space-between;gap:16px;padding:16px 24px;border-bottom:1px solid var(--line)}
+input,select{width:100%;background:#ffffff0f;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+select option{background:#1a1e2b}
+header input{max-width:300px}
+main{padding:22px 24px}
+h1{font-size:20px;margin:0 0 18px}
+h2{font-size:15px;margin:0}
+.btn{border:1px solid var(--line);background:#ffffff12;border-radius:11px;padding:10px 18px;font-weight:600;white-space:nowrap}
+.btn:hover:enabled{background:#ffffff20}
+.btn.p{background:#3f6fe0;border-color:#6d97f5}
+.btn.p:hover{background:#4a7bf0}
+.btn.s{padding:6px 11px;font-size:13px;border-radius:8px}
+.grid{display:grid;grid-template-columns:minmax(200px,1fr) minmax(220px,1fr) minmax(280px,1.25fr);gap:22px}
+.big{font-size:44px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.mute{color:var(--mute)}.sm{font-size:13px}.ok{color:var(--green)}.err{color:var(--red)}.run{color:var(--amber)}
+.stack{display:grid;gap:14px;align-content:start;min-width:0}
+.card{border:1px solid #ffffff30;border-radius:14px;padding:16px;min-height:152px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#ffffff24,#ffffff08 55%,#2b4f8f55)}
+.card b{font-size:17px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.panel{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;background:#ffffff08;min-width:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;color:var(--mute);font-weight:500;text-align:left}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td:last-child{text-align:right;white-space:nowrap}
+.empty{padding:26px 10px;text-align:center;color:var(--mute)}
+dialog{width:min(440px,92vw);border:1px solid #ffffff38;border-radius:16px;background:#181c28;color:var(--text);padding:22px}
+dialog::backdrop{background:#04060cc0}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+label>*{font-size:15px;color:var(--text)}
+#msg{margin-bottom:16px;padding:11px 14px;border:1px solid #ff7a7a66;border-radius:10px;background:#ff7a7a1c}
+#msg:empty{display:none}
+@media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid>:last-child{grid-column:1/-1}}
+@media(max-width:720px){body{padding:0;display:block}.app{grid-template-columns:minmax(0,1fr);border-radius:0;border:0;align-content:start;min-height:100vh}aside{border:0;padding:14px;gap:12px}nav{display:flex;overflow-x:auto}nav button{white-space:nowrap}.grid{grid-template-columns:minmax(0,1fr)}header,main{padding-inline:16px}}
+</style></head><body>
+<div class="app">
+<aside><div class="brand"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 21 12 16 2 21Z" fill="#6d9bff"/></svg>Botrender</div><nav id="nav"></nav></aside>
+<div>
+<header><input id="q" type="search" placeholder="Cari render atau tim" aria-label="Cari render atau tim"><button class="btn p" data-a="new">Render baru</button></header>
+<main><div id="msg" role="alert"></div><div id="view"></div></main>
+</div></div>
+<dialog id="dlg"></dialog>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const NAV = [
+  ['dash', 'Dashboard', 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'],
+  ['tim', 'Tim & Akun', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 7M18 15a7 7 0 0 1 4 6'],
+  ['render', 'Render', 'M4 5h16v14H4zM10 9l5 3-5 3z'],
+  ['gpu', 'Spek GPU', 'M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4']];
+const ST = {antre: ['Antre', 'mute'], jalan: ['Berjalan', 'run'], selesai: ['Selesai', 'ok'], gagal: ['Gagal', 'err']};
+let db, page = 'dash', last = '', down = false;
+
+const team = id => db.tim.find(t => t.id === id) || {nama: 'Tim dihapus'};
+const prof = id => db.profil_ego.find(p => p.id === id)?.nama || '';
+const ready = t => !!(t.email && t.profileId);
+const date = s => s ? new Date(s).toLocaleDateString('id-ID', {day: 'numeric', month: 'short'}) : '';
+const st = s => `<span class="${ST[s][1]}">${ST[s][0]}</span>`;
+const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const empty = s => `<div class="empty">${$('#q').value ? 'Tidak ada yang cocok.' : s}</div>`;
+
+async function api(url, body) {
+  const r = await fetch(url, body && {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+  const j = await r.json();
+  if (!r.ok) throw Error(j.error);
+  return j;
+}
+const why = e => e instanceof TypeError ? 'Server dashboard tidak aktif. Jalankan "Buka Dashboard.bat".' : e.message;
+const fail = e => $('#msg').textContent = why(e);
+
+function jobs() {
+  const q = $('#q').value.toLowerCase();
+  return [...db.render].reverse().filter(j => (j.judul + ' ' + team(j.tim).nama).toLowerCase().includes(q));
+}
+
+function chart() {
+  const n = [...Array(7)].map((_, i) => {
+    const d = new Date(); d.setDate(d.getDate() - 6 + i);
+    return {l: d.toLocaleDateString('id-ID', {weekday: 'short'}), v: db.render.filter(j => j.status === 'selesai' && j.selesai.startsWith(dayKey(d))).length};
+  });
+  const m = Math.max(1, ...n.map(x => x.v)), p = n.map((x, i) => [14 + i * 42, 92 - x.v / m * 72]);
+  return `<svg viewBox="0 0 280 122" role="img" aria-label="Render selesai: ${n.map(x => x.l + ' ' + x.v).join(', ')}"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#5b8cf5" stop-opacity=".45"/><stop offset="1" stop-color="#5b8cf5" stop-opacity="0"/></linearGradient></defs>
+  <path d="M${p.join('L')}L266,98L14,98Z" fill="url(#g)"/><path d="M${p.join('L')}" fill="none" stroke="#82a8ff" stroke-width="2"/>
+  ${p.map((c, i) => `<circle cx="${c[0]}" cy="${c[1]}" r="3" fill="#dfe8ff"/>${n[i].v ? `<text x="${c[0]}" y="${c[1] - 8}" text-anchor="middle" fill="#f3f5fb" font-size="11">${n[i].v}</text>` : ''}<text x="${c[0]}" y="116" text-anchor="middle" fill="#a0a7bb" font-size="11">${n[i].l}</text>`).join('')}</svg>`;
+}
+
+const V = {
+  dash() {
+    const c = s => db.render.filter(j => j.status === s).length, rs = jobs().slice(0, 5);
+    const ts = [...db.tim].sort((a, b) => ready(b) - ready(a)).slice(0, 2);
+    return `<h1>Ringkasan render</h1><div class="grid">
+    <div class="stack"><div><div class="mute">Render selesai</div><div class="big">${c('selesai')}</div><div class="sm"><span class="run">${c('jalan')} berjalan</span> · <span class="mute">${c('antre')} antre</span> · <span class="err">${c('gagal')} gagal</span></div></div>
+    <div><h2>Selesai per hari</h2><div class="sm mute">7 hari terakhir</div></div>${chart()}</div>
+    <div class="stack">${ts.map(t => `<div class="card"><div class="row"><b class="cut">${esc(t.nama)}</b><span class="sm ${ready(t) ? 'ok' : 'run'}">${ready(t) ? 'Siap' : 'Belum lengkap'}</span></div>
+      <div><div class="cut">${esc(t.email) || 'Email belum diisi'}</div><div class="row"><span class="sm mute cut">${t.profileId ? 'Profil ' + esc(prof(t.profileId)) : 'Profil belum dipilih'}</span><button class="btn s" data-a="team" data-id="${t.id}">Ubah</button></div></div></div>`).join('')}
+      <div class="sm mute">${db.tim.filter(ready).length} dari ${db.tim.length} tim siap render</div></div>
+    <div class="panel stack"><div class="row"><h2>Render terbaru</h2><button class="btn s" data-p="render">Lihat semua</button></div>
+      ${rs.map(j => `<div class="item"><div class="row"><span class="cut">${esc(j.judul)}</span>${st(j.status)}</div><div class="row sm mute"><span class="cut">${esc(team(j.tim).nama)}${j.gpu ? ' · ' + esc(j.gpu) : ''}</span><span>${date(j.dibuat)}</span></div></div>`).join('') || empty('Belum ada render. Isi akun tim, lalu buat render baru.')}</div></div>
+    <div class="actions"><button class="btn p" data-a="new">Render baru</button><button class="btn" data-p="tim">Atur akun tim</button><button class="btn" data-p="gpu">Urutan GPU</button></div>`;
+  },
+  tim() {
+    return `<h1>Tim & Akun</h1><p class="mute">Satu tim memakai satu akun. Email atau profil yang sudah dipakai tim lain akan ditolak.</p><div class="wrap"><table><tr><th>Tim</th><th>Email Google</th><th>Profil Ego</th><th>Status</th><th></th></tr>
+    ${db.tim.map(t => `<tr><td>${esc(t.nama)}</td><td>${esc(t.email) || '<span class="mute">Belum diisi</span>'}</td><td>${esc(prof(t.profileId)) || '<span class="mute">Belum dipilih</span>'}</td><td>${ready(t) ? '<span class="ok">Siap</span>' : '<span class="run">Belum lengkap</span>'}</td><td><button class="btn s" data-a="team" data-id="${t.id}">Ubah</button></td></tr>`).join('')}</table></div>`;
+  },
+  render() {
+    const r = jobs();
+    return `<h1>Render</h1>${r.length ? `<div class="wrap"><table><tr><th>Judul</th><th>Tim</th><th>GPU</th><th>Status</th><th>Dibuat</th><th></th></tr>
+    ${r.map(j => `<tr><td>${esc(j.judul)}${j.catatan ? `<div class="sm mute">${esc(j.catatan)}</div>` : ''}</td><td>${esc(team(j.tim).nama)}<div class="sm mute">${esc(j.email)}</div></td><td>${esc(j.gpu) || '<span class="mute">Terbaik yang ada</span>'}</td><td>${st(j.status)}</td><td>${date(j.dibuat)}</td><td><button class="btn s" data-a="job" data-id="${j.id}">Ubah</button></td></tr>`).join('')}</table></div>` : empty('Belum ada render.')}`;
+  },
+  gpu() {
+    return `<h1>Spek GPU</h1><p class="mute">Bot mencoba dari nomor 1. Kalau tidak tersedia, lanjut ke nomor berikutnya di akun tim yang sama.</p><div class="wrap"><table><tr><th>No.</th><th>GPU</th><th>VRAM</th><th>Catatan</th><th></th></tr>
+    ${db.gpu.map((g, i) => `<tr><td>${i + 1}</td><td><b>${esc(g.nama)}</b><div class="sm mute">${esc(g.kartu)}</div></td><td>${esc(g.vram)}</td><td class="mute">${esc(g.catatan)}</td><td><button class="btn s" data-a="up" data-id="${i}" ${i ? '' : 'disabled'}>Naikkan</button></td></tr>`).join('')}</table></div>`;
+  }
+};
+
+function draw() {
+  if (!db) return;
+  $('#nav').innerHTML = NAV.map(([k, l, d]) => `<button data-p="${k}" ${k === page ? 'aria-current="page"' : ''}><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${esc(l)}</button>`).join('');
+  $('#view').innerHTML = V[page]();
+}
+function put(d) { db = d; last = JSON.stringify(d); draw(); }
+
+const inp = (n, l, v = '', a = '') => `<label>${l}<input name="${n}" value="${esc(v)}" ${a}></label>`;
+const sel = (n, l, o, v) => `<label>${l}<select name="${n}">${o.map(([k, t]) => `<option value="${esc(k)}" ${k === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
+
+function form(title, fields, url, extra, del) {
+  const d = $('#dlg');
+  d.innerHTML = `<form><h2>${esc(title)}</h2>${fields}<div class="err sm" role="alert"></div><div class="row"><div>${del ? '<button type="button" class="btn err" data-x="del">Hapus</button>' : ''}</div><div class="row"><button type="button" class="btn" data-x="close">Batal</button><button class="btn p">Simpan</button></div></div></form>`;
+  const f = d.querySelector('form');
+  const go = async (u, b) => {
+    try { put(await api(u, b)); $('#msg').textContent = ''; d.close(); }
+    catch (e) { f.querySelector('[role=alert]').textContent = why(e); }
+  };
+  f.onsubmit = e => {
+    e.preventDefault();
+    const b = {...Object.fromEntries(new FormData(f)), ...extra};
+    if (b.tim) b.tim = +b.tim;
+    go(url, b);
+  };
+  f.onclick = e => {
+    const x = e.target.dataset.x;
+    if (x === 'close') d.close();
+    if (x === 'del') go(del, extra);
+  };
+  d.showModal();
+}
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-p],[data-a]');
+  if (!b || !db) return;
+  if (b.dataset.p) { page = b.dataset.p; return draw(); }
+  const id = +b.dataset.id, a = b.dataset.a;
+  if (a === 'team') {
+    const t = team(id);
+    form('Ubah ' + t.nama, inp('nama', 'Nama tim', t.nama, 'required') + inp('email', 'Email Google', t.email, 'type="email"') + sel('profileId', 'Profil Ego Browser', [['', 'Belum dipilih'], ...db.profil_ego.map(p => [p.id, p.nama])], t.profileId), '/api/tim', {id});
+  }
+  if (a === 'new') {
+    const r = db.tim.filter(ready);
+    if (!r.length) { page = 'tim'; draw(); $('#msg').textContent = 'Isi akun minimal satu tim dulu sebelum membuat render.'; return; }
+    form('Render baru', inp('judul', 'Judul', '', 'required') + sel('tim', 'Tim', r.map(t => [t.id, `${t.nama} (${t.email})`])) + inp('sumber', 'Link notebook atau file'), '/api/render', {});
+  }
+  if (a === 'job') {
+    const j = db.render.find(x => x.id === id);
+    form(j.judul, sel('status', 'Status', Object.entries(ST).map(([k, v]) => [k, v[0]]), j.status) + sel('gpu', 'GPU yang didapat', [['', 'Belum ada'], ...db.gpu.map(g => [g.nama, g.nama])], j.gpu) + inp('hasil', 'Link hasil', j.hasil) + inp('catatan', 'Catatan', j.catatan), '/api/render/ubah', {id}, '/api/render/hapus');
+  }
+  if (a === 'up') {
+    const o = db.gpu.map(g => g.nama);
+    [o[id - 1], o[id]] = [o[id], o[id - 1]];
+    try { put(await api('/api/gpu', {urutan: o})); } catch (err) { fail(err); }
+  }
+});
+$('#q').oninput = () => { if (page !== 'dash') page = 'render'; draw(); };
+
+async function sync() {
+  try {
+    const d = await api('/api/db');
+    if (down) { $('#msg').textContent = ''; down = false; }
+    if (JSON.stringify(d) !== last && !$('#dlg').open) put(d);
+  } catch (e) { down = true; fail(e); }
+}
+sync();
+setInterval(sync, 4000);
+</script></body></html>

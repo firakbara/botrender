@@ -1,0 +1,23 @@
+{
+  "tim": [
+    {"id": 1, "nama": "Tim 1", "email": "", "profileId": ""},
+    {"id": 2, "nama": "Tim 2", "email": "", "profileId": ""},
+    {"id": 3, "nama": "Tim 3", "email": "", "profileId": ""},
+    {"id": 4, "nama": "Tim 4", "email": "", "profileId": ""},
+    {"id": 5, "nama": "Tim 5", "email": "", "profileId": ""},
+    {"id": 6, "nama": "Tim 6", "email": "", "profileId": ""},
+    {"id": 7, "nama": "Tim 7", "email": "", "profileId": ""},
+    {"id": 8, "nama": "Tim 8", "email": "", "profileId": ""},
+    {"id": 9, "nama": "Tim 9", "email": "", "profileId": ""},
+    {"id": 10, "nama": "Tim 10", "email": "", "profileId": ""}
+  ],
+  "render": [],
+  "gpu": [
+    {"nama": "G4", "kartu": "RTX PRO 6000", "vram": "96 GB", "catatan": "Terkuat untuk render 3D dan video"},
+    {"nama": "H100", "kartu": "H100", "vram": "80 GB", "catatan": "Sangat cepat untuk AI; mungkin tidak ada di AI Pro"},
+    {"nama": "A100", "kartu": "A100", "vram": "40 / 80 GB", "catatan": "Cepat untuk AI; pilih High-RAM"},
+    {"nama": "L4", "kartu": "L4", "vram": "24 GB", "catatan": "Hemat, cocok untuk video"},
+    {"nama": "T4", "kartu": "T4", "vram": "16 GB", "catatan": "Cadangan terakhir"}
+  ],
+  "profil_ego": []
+}
